@@ -5,6 +5,22 @@
 
 ## Ex01
 export POSTGRES_PASSWORD=pwdNingi123<br>
+docker run --name postgres \
+  -v postgres-data:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  -e POSTGRES_DB=ningipoints \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD}\
+  -d postgres:17
+<br>
+
+Em caso de erro no POSTGRES:<br>
+`docker stop postgres`<br>
+`docker rm postgres`<br>
+`docker volume rm postgres-data`<br>
+
+
+export POSTGRES_PASSWORD=pwdNingi123<br>
 python build_tables.py
 <br>
 
