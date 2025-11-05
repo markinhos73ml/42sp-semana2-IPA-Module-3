@@ -25,7 +25,21 @@ python build_tables.py
 <br>
 
 ## Ex02
-Utilizar o comando:<br>`python3 format_json.py`<br>
+Para executar o pytest:<br>
+`pytest . -v`<br><br>
+Para executar a aplicação:<br>
+`uvicorn api:app --reload `<br>
+
+Abra outro terminal e digite:<br>
+export POSTGRES_PASSWORD=pwdNingi123<br>
+curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 1,"name": "Marcos","email": "marcos@example.com"}'
+<br>
+
+Resultado esperado:<br>
+{"id":1,"name":"Marcos","email":"marcos@example.com"}<br><br>
+Resultado esperado no primeiro terminal:<br>
+"PUT /accounts HTTP/1.1" 201 Created<br>
+<br>
 
 ## Ex03
 Utilizar os comandos:<br>
