@@ -220,3 +220,6 @@ virtual_env
 
 #ignore pytest.ini
 pytest.ini
+
+#ignore test.db
+test.db
