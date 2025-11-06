@@ -1,32 +1,38 @@
-from pydantic import BaseModel, EmailStr, ConfigDict
-from typing import List
+from pydantic import BaseModel, ConfigDict, Field
+from models import OperationType
+
 
 # ================== Accounts ==================
-
 class AccountCreate(BaseModel):
     id: int
     name: str
-    email: EmailStr
+    email: str
+
+    model_config = ConfigDict(from_attributes=True)
+
 
 class AccountResponse(BaseModel):
     id: int
     name: str
-    email: EmailStr
+    email: str
 
     model_config = ConfigDict(from_attributes=True)
 
-# ================== Operations ==================
 
+# ================== Operations ==================
 class OperationCreate(BaseModel):
-    type: str
+    type: OperationType
     amount: float
+
+    model_config = ConfigDict(from_attributes=True)
+
 
 class OperationResponse(BaseModel):
     id: int
-    type: str
+    type: OperationType = Field(alias="operation")  # aqui está o alias
     amount: float
 
-    model_config = ConfigDict(from_attributes=True)
-
-class AccountWithOperations(AccountResponse):
-    operations: List[OperationResponse] = []
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True,  # permite usar alias no model_validate
+    )
