@@ -5,13 +5,13 @@
 
 ## Ex01
 export POSTGRES_PASSWORD=pwdNingi123<br>
-docker run --name postgres \
-  -v postgres-data:/var/lib/postgresql/data \
-  -p 5432:5432 \
-  -e POSTGRES_DB=ningipoints \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD}\
-  -d postgres:17
+`docker run --name postgres `
+`  -v postgres-data:/var/lib/postgresql/data `
+`  -p 5432:5432 `
+`  -e POSTGRES_DB=ningipoints `
+`  -e POSTGRES_USER=postgres `
+`  -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} `
+`  -d postgres:17`
 <br>
 
 Em caso de erro no POSTGRES:<br>
@@ -39,6 +39,18 @@ Resultado esperado:<br>
 {"id":1,"name":"Marcos","email":"marcos@example.com"}<br><br>
 Resultado esperado no primeiro terminal:<br>
 "PUT /accounts HTTP/1.1" 201 Created<br>
+<br>
+
+Teste: conflito ao tentar criar conta com mesmo id<br>
+No segundo terminal digite novamente:<br>
+export POSTGRES_PASSWORD=pwdNingi123<br>
+curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 1,"name": "Marcos","email": "marcos@example.com"}'
+<br>
+
+Resultado esperado:<br>
+{"detail":"Account already exists."}<br><br>
+Resultado esperado no primeiro terminal:<br>
+"PUT /accounts HTTP/1.1" 409 Conflict<br>
 <br>
 
 ## Ex03

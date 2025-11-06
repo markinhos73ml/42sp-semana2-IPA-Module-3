@@ -8,12 +8,12 @@ from database import get_db, DATABASE_URL
 from models import Base
 
 
-# ⚙️ Cria um engine dedicado para testes
+# Cria um engine dedicado para testes
 engine = create_engine(DATABASE_URL, echo=False, future=True)
 TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
-# 🔧 Fixture para criar e limpar as tabelas antes/depois de cada teste
+# Fixture para criar e limpar as tabelas antes/depois de cada teste
 @pytest.fixture(scope="function")
 def db_session():
     Base.metadata.create_all(bind=engine)
@@ -25,7 +25,7 @@ def db_session():
         Base.metadata.drop_all(bind=engine)
 
 
-# 💉 Fixture que cria um TestClient com dependência de banco sobreposta
+# Fixture que cria um TestClient com dependência de banco sobreposta
 @pytest.fixture(scope="function")
 def client(db_session):
     def override_get_db():
@@ -40,7 +40,7 @@ def client(db_session):
     app.dependency_overrides.clear()
 
 
-# 🧪 Teste: criação bem-sucedida de conta
+# Teste: criação bem-sucedida de conta
 def test_create_account_success(client: TestClient):
     payload = {"id": 1, "name": "John Doe", "email": "john@example.com"}
     response = client.put("/accounts", json=payload)
@@ -52,7 +52,7 @@ def test_create_account_success(client: TestClient):
     assert data["email"] == "john@example.com"
 
 
-# 🧪 Teste: conflito ao tentar criar conta com mesmo id
+# Teste: conflito ao tentar criar conta com mesmo id
 def test_create_account_conflict(client: TestClient):
     payload = {"id": 2, "name": "Jane Doe", "email": "jane@example.com"}
 
