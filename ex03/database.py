@@ -1,25 +1,41 @@
-from typing import List, Tuple
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
+from typing import Generator, List, Optional
 from fastapi import HTTPException, status
+import os
+from dotenv import load_dotenv
 
-from models import Base, Account, Operation
+from models import Base, Account
 
-# banco em memória para testes
-SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
+load_dotenv()
 
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
+# URL de conexão
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+psycopg2://postgres:pwdNingi123@localhost:5432/ningipoints",
 )
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-# criar todas as tabelas
-Base.metadata.create_all(bind=engine)
+# Criação do engine — SQLAlchemy 2.0
+engine = create_engine(DATABASE_URL, echo=True, future=True)
+
+# Criação da SessionLocal (fábrica de sessões)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, class_=Session)
+
+
+def get_db() -> Generator[Session, None, None]:
+    """Dependency do FastAPI para fornecer uma sessão de banco."""
+    db: Session = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
 
 # ================== CRUD ==================
 
 def create_account(db: Session, account_id: int, name: str, email: str) -> Account:
-    existing = db.query(Account).filter(Account.id == account_id).first()
+    """Cria uma nova conta. Retorna 409 se já existir."""
+    existing: Optional[Account] = db.query(Account).filter(Account.id == account_id).first()
     if existing:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -31,14 +47,18 @@ def create_account(db: Session, account_id: int, name: str, email: str) -> Accou
     db.refresh(new_account)
     return new_account
 
+
 def list_accounts(db: Session) -> List[Account]:
-    accounts = db.query(Account).all()
+    """Lista todas as contas no banco."""
+    accounts: List[Account] = db.query(Account).all()
     if not accounts:
         raise HTTPException(status_code=status.HTTP_204_NO_CONTENT)
     return accounts
 
+
 def get_account(db: Session, account_id: int) -> Account:
-    account = db.query(Account).filter(Account.id == account_id).first()
+    """Retorna uma conta pelo ID. 404 se não existir."""
+    account: Optional[Account] = db.query(Account).filter(Account.id == account_id).first()
     if not account:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
     return account

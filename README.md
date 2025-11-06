@@ -31,7 +31,7 @@ Para executar a aplicação:<br>
 `uvicorn api:app --reload `<br>
 
 Abra outro terminal e digite:<br>
-export POSTGRES_PASSWORD=pwdNingi123<br>
+
 curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 1,"name": "Marcos","email": "marcos@example.com"}'
 <br>
 
@@ -43,7 +43,7 @@ Resultado esperado no primeiro terminal:<br>
 
 Teste: conflito ao tentar criar conta com mesmo id<br>
 No segundo terminal digite novamente:<br>
-export POSTGRES_PASSWORD=pwdNingi123<br>
+
 curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 1,"name": "Marcos","email": "marcos@example.com"}'
 <br>
 
@@ -54,13 +54,45 @@ Resultado esperado no primeiro terminal:<br>
 <br>
 
 ## Ex03
-Utilizar os comandos:<br>
-`python3 response.py https://www.google.com`<br>
-200 OK<br>
-`python3 response.py https://42.fr/unknown`<br>
-404 Not Found<br>
-`python3 response.py https://invalidaddress`<br>
-Error: ConnectError<br>
+Para executar o pytest:<br>
+`pytest . -v`<br><br>
+Para executar a aplicação:<br>
+`uvicorn api:app --reload `<br>
+
+Abra outro terminal e digite:<br>
+
+curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 2,"name": "Marcos 2","email": "marcos2@example.com"}'
+<br>
+curl -X PUT http://localhost:8000/accounts -H "Content-Type: application/json" -d '{"id": 3,"name": "Marcos 3","email": "marcos3@example.com"}'
+<br>
+curl -X GET http://localhost:8000/accounts -H "Content-Type: application/json"<br>
+
+Resultado esperado após GET sem id:<br>
+[{"id":1,"name":"Marcos","email":"marcos@example.com"},{"id":2,"name":"Marcos 2","email":"marcos2@example.com"},{"id":3,"name":"Marcos 3","email":"marcos3@example.com"}]<br><br>
+Resultado esperado no primeiro terminal:<br>
+"GET /accounts HTTP/1.1" 200 OK<br>
+
+<br>
+
+Teste: GET com id<br>
+No segundo terminal digite novamente:<br>
+curl -X GET http://localhost:8000/accounts/1 -H "Content-Type: application/json"<br>
+
+Resultado esperado:<br>
+{"id":1,"name":"Marcos","email":"marcos@example.com"}<br><br>
+Resultado esperado no primeiro terminal:<br>
+"GET /accounts/1 HTTP/1.1" 200 OK<br>
+<br>
+
+Teste: GET com id não existente<br>
+No segundo terminal digite novamente:<br>
+curl -X GET http://localhost:8000/accounts/100 -H "Content-Type: application/json"<br>
+
+Resultado esperado:<br>
+{"detail":"Not Found"}<br><br>
+Resultado esperado no primeiro terminal:<br>
+"GET /accounts/100 HTTP/1.1" 404 Not Found<br>
+<br>
 
 ## Ex04
 Para executar o pytest:<br>

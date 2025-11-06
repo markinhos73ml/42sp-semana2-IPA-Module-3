@@ -3,7 +3,7 @@ from sqlalchemy.orm import declarative_base, relationship
 
 Base = declarative_base()
 
-class Account(Base):
+class Account(Base):  # type: ignore
     __tablename__ = "accounts"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -12,7 +12,7 @@ class Account(Base):
 
     operations = relationship("Operation", back_populates="account", cascade="all, delete-orphan")
 
-class Operation(Base):
+class Operation(Base):  # type: ignore
     __tablename__ = "operations"
 
     id = Column(Integer, primary_key=True, index=True)
