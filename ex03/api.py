@@ -21,8 +21,7 @@ def create_account(account: AccountCreate, db: Session = Depends(get_db)) -> Acc
     existing = db.query(Account).filter(Account.id == account.id).first()
     if existing:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Account already exists."
+            status_code=status.HTTP_409_CONFLICT, detail="Account already exists."
         )
     new_account = Account(id=account.id, name=account.name, email=account.email)
     db.add(new_account)
@@ -31,7 +30,9 @@ def create_account(account: AccountCreate, db: Session = Depends(get_db)) -> Acc
     return new_account
 
 
-@app.get("/accounts", response_model=List[AccountResponse], status_code=status.HTTP_200_OK)
+@app.get(
+    "/accounts", response_model=List[AccountResponse], status_code=status.HTTP_200_OK
+)
 def list_accounts(db: Session = Depends(get_db)) -> List[Account]:
     accounts = db.query(Account).all()
     if not accounts:

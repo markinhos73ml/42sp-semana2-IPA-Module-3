@@ -5,7 +5,7 @@ from fastapi import HTTPException, status
 import os
 from dotenv import load_dotenv
 
-from models import Base, Account
+from models import Account
 
 load_dotenv()
 
@@ -19,7 +19,9 @@ DATABASE_URL = os.getenv(
 engine = create_engine(DATABASE_URL, echo=True, future=True)
 
 # Criação da SessionLocal (fábrica de sessões)
-SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, class_=Session)
+SessionLocal = sessionmaker(
+    bind=engine, autoflush=False, autocommit=False, class_=Session
+)
 
 
 def get_db() -> Generator[Session, None, None]:
@@ -33,13 +35,15 @@ def get_db() -> Generator[Session, None, None]:
 
 # ================== CRUD ==================
 
+
 def create_account(db: Session, account_id: int, name: str, email: str) -> Account:
     """Cria uma nova conta. Retorna 409 se já existir."""
-    existing: Optional[Account] = db.query(Account).filter(Account.id == account_id).first()
+    existing: Optional[Account] = (
+        db.query(Account).filter(Account.id == account_id).first()
+    )
     if existing:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Account already exists."
+            status_code=status.HTTP_409_CONFLICT, detail="Account already exists."
         )
     new_account = Account(id=account_id, name=name, email=email)
     db.add(new_account)
@@ -58,7 +62,9 @@ def list_accounts(db: Session) -> List[Account]:
 
 def get_account(db: Session, account_id: int) -> Account:
     """Retorna uma conta pelo ID. 404 se não existir."""
-    account: Optional[Account] = db.query(Account).filter(Account.id == account_id).first()
+    account: Optional[Account] = (
+        db.query(Account).filter(Account.id == account_id).first()
+    )
     if not account:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
     return account

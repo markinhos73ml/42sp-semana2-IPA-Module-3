@@ -3,6 +3,7 @@ from sqlalchemy.orm import declarative_base, relationship
 
 Base = declarative_base()
 
+
 class Account(Base):  # type: ignore
     __tablename__ = "accounts"
 
@@ -10,7 +11,10 @@ class Account(Base):  # type: ignore
     name = Column(String, nullable=False)
     email = Column(String, unique=True, nullable=False)
 
-    operations = relationship("Operation", back_populates="account", cascade="all, delete-orphan")
+    operations = relationship(
+        "Operation", back_populates="account", cascade="all, delete-orphan"
+    )
+
 
 class Operation(Base):  # type: ignore
     __tablename__ = "operations"
