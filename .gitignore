@@ -216,10 +216,12 @@ __marimo__/
 
 #ignore virtual_env
 virtual_env
-*.txt
+erro.txt
 
 #ignore pytest.ini
 pytest.ini
 
 #ignore test.db
 test.db
+
+ex06xxx/

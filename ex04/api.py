@@ -42,14 +42,35 @@ def api_list_accounts(db: Session = Depends(get_db)) -> List[AccountResponse]:
     return [AccountResponse.model_validate(acc) for acc in accounts]
 
 
+# @app.get("/accounts/{account_id}", response_model=AccountResponse)
+# def api_get_account(account_id: int, db: Session = Depends(get_db)) -> AccountResponse:
+#     account = get_account(db, account_id)
+#     if not account:
+#         raise HTTPException(
+#             status_code=status.HTTP_404_NOT_FOUND, detail="Account not found."
+#         )
+#     return AccountResponse.model_validate(account)
 @app.get("/accounts/{account_id}", response_model=AccountResponse)
 def api_get_account(account_id: int, db: Session = Depends(get_db)) -> AccountResponse:
-    account = get_account(db, account_id)
-    if not account:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Account not found."
-        )
-    return AccountResponse.model_validate(account)
+    """Retorna uma conta e suas operações."""
+    try:
+        account = get_account(db, account_id)
+    except HTTPException as exc:
+        if exc.status_code == status.HTTP_404_NOT_FOUND:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Account not found.",
+            ) from exc
+        raise
+
+    operations = db.query(Operation).filter(Operation.account_id == account.id).all()
+    operations_response = [OperationResponse.model_validate(op) for op in operations]
+
+    account_response = AccountResponse.model_validate(
+        {**account.__dict__, "operations": operations_response}
+    )
+
+    return account_response
 
 
 # ================== Operations ==================
