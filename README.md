@@ -116,6 +116,8 @@ torne o script executável:<br>
 `chmod +x run.sh`<br>
 `./run.sh`<br><br>
 
+`chmod +x restart.sh`<br>
+`./restart.sh`<br><br>
 Verifique os containers:<br>
 `docker ps`<br><br>
 

@@ -6,13 +6,13 @@ DB_HOST=${DB_HOST:-localhost}
 DB_PORT=${DB_PORT:-5432}
 DB_USER=${DB_USER:-postgres}
 DB_PASSWORD=${DB_PASSWORD:-postgres}
-DB_DB=${DB_DB:-ningi_db}
+DB_NAME=${DB_NAME:-ningi_db}
 
 echo "=== Configurações ==="
 echo "DB_HOST=$DB_HOST"
 echo "DB_PORT=$DB_PORT"
 echo "DB_USER=$DB_USER"
-echo "DB_DB=$DB_DB"
+echo "DB_NAME=$DB_NAME"
 echo "===================="
 
 # ================== Espera o Postgres ==================
@@ -26,4 +26,4 @@ echo "Banco pronto! Conexão testada com sucesso."
 
 # ================== Inicia a API ==================
 echo "Iniciando a API..."
-exec uvicorn api:app --host 0.0.0.0 --port 8080 --reload --log-level info
+exec uvicorn api:app --host 0.0.0.0 --port 8080 --log-level info

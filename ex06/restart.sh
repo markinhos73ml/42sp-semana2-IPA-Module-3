@@ -67,7 +67,7 @@ docker run -d \
   -e DB_PORT=5432 \
   -e DB_USER=$POSTGRES_USER \
   -e DB_PASSWORD=$POSTGRES_PASSWORD \
-  -e DB_DB=$POSTGRES_DB \
+  -e DB_NAME=$POSTGRES_DB \
   -p 8080:8080 \
   $API_IMAGE
 
